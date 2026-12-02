@@ -1,0 +1,33 @@
+Re-planned with your changes: vans 2 → 3; main roads at rush hour (% of limit) 50 → 40.
+
+8 stops, 3 van(s), capacity 40 each, leaving at 08:00.
+
+Compared with how the vans run today (both simulated the same way):
+  Today:     86.6 km, 3 h 59 min of van time, 13.2 L diesel, 34 kg CO2, about $112
+  This plan: 54.0 km, 2 h 52 min of van time, 9.3 L diesel, 24 kg CO2, about $81
+  Saving per run: 32.6 km (38%), 1 h 07 min, 3.9 L diesel, 10 kg CO2, about $32 ($4 fuel + $28 driver time)
+  At 5 runs a week: about $158 and 51 kg CO2 a week.
+
+Van 1: 2.8 km, about 11 min including 5 min per stop and 0 min at traffic lights and junctions, 0.6 L diesel, load 12
+  Depot (Gleaners warehouse) → Fountain Square Pantry (08:03) → Depot (Gleaners warehouse) (back 08:11)
+Van 2: 23.2 km, about 72 min including 5 min per stop and 10 min at traffic lights and junctions, 3.9 L diesel, load 30
+  Depot (Gleaners warehouse) → Bates-Hendricks Shelf (08:03) → West Indy Shelf (08:21) → Haughville Pantry (08:32) → Garfield Park Food Shelf (09:02) → Depot (Gleaners warehouse) (back 09:11)
+Van 3: 27.9 km, about 89 min including 5 min per stop and 18 min at traffic lights and junctions, 4.8 L diesel, load 36
+  Depot (Gleaners warehouse) → Near Eastside Market (08:18) → Martindale Brightwood Hub (08:32) → Butler-Tarkington Pantry (08:52) → Depot (Gleaners warehouse) (back 09:29)
+
+Total: 54.0 km.
+Planned on the real road network (OpenStreetMap) for the least total van time, within opening hours, then checked by driving each van through a SUMO simulation of those roads: speed limits, one-way streets, turns and traffic lights, with no other traffic.
+This is the best possible plan for these driving times: every way of splitting the stops between the vans, and every order, was checked (measured by total van time, waiting included).
+Fuel and CO2 are from SUMO's emission model for a diesel delivery van. Costs assume diesel at $3.60/gallon and driver time at $25/hour — tell me your own figures.
+Rush hour: main roads at 40% of their speed limits and side streets at 58%. That is an assumption, not measured traffic — tell me your own figure (for example "main roads at 50%") to see how it changes the plan.
+
+Open each van's route in Google Maps (stops in this order; Google gives the driver turn-by-turn directions with live traffic):
+Van 1: https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=39.748602,-86.138533&destination=39.748602,-86.138533&waypoints=39.752117,-86.130606
+Van 2: https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=39.748602,-86.138533&destination=39.748602,-86.138533&waypoints=39.743642,-86.150519%7C39.755000,-86.190000%7C39.772000,-86.201000%7C39.732200,-86.139500
+Van 3: https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=39.748602,-86.138533&destination=39.748602,-86.138533&waypoints=39.779000,-86.118000%7C39.799337,-86.126196%7C39.824907,-86.169839
+
+Times are estimates, not live traffic — road closures and incidents on the day aren't known — so the comparison between plans is more reliable than any single arrival time.
+Map data © OpenStreetMap contributors (ODbL). Addresses located with the U.S. Census Bureau Geocoder; the matched addresses are in routes.csv.
+
+Check it or change it yourself: sumo-scenario.zip is the SUMO simulation behind these numbers. Open plan.sumocfg in SUMO's viewer to watch it, or edit the settings in run_scenario.py (road speeds, minutes per stop) and run it to see the times, fuel and CO2 move.
+Or just reply with a change — "main roads at 40%", "add a van", "leave at 7:30", "drop Haughville Pantry" — and I'll re-plan and re-simulate.

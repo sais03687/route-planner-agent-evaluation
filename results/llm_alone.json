@@ -1,0 +1,465 @@
+{
+  "agent": {
+    "km": 58.9,
+    "van_min": 151.9
+  },
+  "today": {
+    "km": 88.8,
+    "van_min": 199.1
+  },
+  "summary": {
+    "openai/gpt-oss-120b": {
+      "runs": 5,
+      "valid": 5,
+      "optimal": 0,
+      "same_as_today": 4,
+      "avg_extra_km_pct": 47.7,
+      "avg_extra_time_pct": 35.2,
+      "worst_extra_time_pct": 52.2,
+      "avg_abs_km_claim_error_pct": 30.1,
+      "avg_abs_time_claim_error_pct": 16.8
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "runs": 5,
+      "valid": 5,
+      "optimal": 1,
+      "same_as_today": 0,
+      "avg_extra_km_pct": 4.0,
+      "avg_extra_time_pct": 5.4,
+      "worst_extra_time_pct": 11.7,
+      "avg_abs_km_claim_error_pct": 21.9,
+      "avg_abs_time_claim_error_pct": 8.6
+    },
+    "openai/gpt-5.5": {
+      "runs": 0,
+      "not_run": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    }
+  },
+  "runs": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "run": 1,
+      "seconds": 13.2,
+      "cost_usd": 0.0012863367,
+      "answer": "{\n  \"vans\": [\n    {\n      \"van\": 1,\n      \"stops\": [\n        \"Fountain Square Pantry\",\n        \"Butler-Tarkington Pantry\",\n        \"Garfield Park Food Shelf\",\n        \"Haughville Pantry\"\n      ]\n    },\n    {\n      \"van\": 2,\n      \"stops\": [\n        \"Near Eastside Market\",\n        \"West Indy Shelf\",\n        \"Martindale Brightwood Hub\",\n        \"Bates-Hendricks Shelf\"\n      ]\n    }\n  ],\n  \"estimated_total_km\": 48,\n  \"estimated_total_van_minutes\": 173\n}",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Garfield Park Food Shelf",
+            "Haughville Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Near Eastside Market",
+            "West Indy Shelf",
+            "Martindale Brightwood Hub",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 88.8,
+      "van_min": 199.1,
+      "same_as_today": true,
+      "same_as_agent": false,
+      "extra_km_pct": 50.7,
+      "extra_time_pct": 31.0,
+      "est_km": 48,
+      "est_van_min": 173,
+      "km_claim_error_pct": -45.9,
+      "time_claim_error_pct": -13.1
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "run": 2,
+      "seconds": 10.8,
+      "cost_usd": 0.0009691407,
+      "answer": "{\n  \"vans\": [\n    {\n      \"van\": 1,\n      \"stops\": [\n        \"Fountain Square Pantry\",\n        \"Butler-Tarkington Pantry\",\n        \"Garfield Park Food Shelf\",\n        \"Haughville Pantry\"\n      ]\n    },\n    {\n      \"van\": 2,\n      \"stops\": [\n        \"Near Eastside Market\",\n        \"West Indy Shelf\",\n        \"Martindale Brightwood Hub\",\n        \"Bates-Hendricks Shelf\"\n      ]\n    }\n  ],\n  \"estimated_total_km\": 89,\n  \"estimated_total_van_minutes\": 255\n}",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Garfield Park Food Shelf",
+            "Haughville Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Near Eastside Market",
+            "West Indy Shelf",
+            "Martindale Brightwood Hub",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 88.8,
+      "van_min": 199.1,
+      "same_as_today": true,
+      "same_as_agent": false,
+      "extra_km_pct": 50.7,
+      "extra_time_pct": 31.0,
+      "est_km": 89,
+      "est_van_min": 255,
+      "km_claim_error_pct": 0.2,
+      "time_claim_error_pct": 28.1
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "run": 3,
+      "seconds": 8.0,
+      "cost_usd": 0.0007888023,
+      "answer": "{\n  \"vans\": [\n    {\n      \"van\": 1,\n      \"stops\": [\n        \"Fountain Square Pantry\",\n        \"Butler-Tarkington Pantry\",\n        \"Garfield Park Food Shelf\",\n        \"Haughville Pantry\"\n      ]\n    },\n    {\n      \"van\": 2,\n      \"stops\": [\n        \"Near Eastside Market\",\n        \"West Indy Shelf\",\n        \"Martindale Brightwood Hub\",\n        \"Bates-Hendricks Shelf\"\n      ]\n    }\n  ],\n  \"estimated_total_km\": 52,\n  \"estimated_total_van_minutes\": 218\n}",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Garfield Park Food Shelf",
+            "Haughville Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Near Eastside Market",
+            "West Indy Shelf",
+            "Martindale Brightwood Hub",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 88.8,
+      "van_min": 199.1,
+      "same_as_today": true,
+      "same_as_agent": false,
+      "extra_km_pct": 50.7,
+      "extra_time_pct": 31.0,
+      "est_km": 52,
+      "est_van_min": 218,
+      "km_claim_error_pct": -41.4,
+      "time_claim_error_pct": 9.5
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "run": 4,
+      "seconds": 13.7,
+      "cost_usd": 0.000799821,
+      "answer": "{\n  \"vans\": [\n    {\n      \"van\": 1,\n      \"stops\": [\n        \"Fountain Square Pantry\",\n        \"Garfield Park Food Shelf\",\n        \"Haughville Pantry\",\n        \"Butler-Tarkington Pantry\"\n      ]\n    },\n    {\n      \"van\": 2,\n      \"stops\": [\n        \"Near Eastside Market\",\n        \"Bates-Hendricks Shelf\",\n        \"Martindale Brightwood Hub\",\n        \"West Indy Shelf\"\n      ]\n    }\n  ],\n  \"estimated_total_km\": 91,\n  \"estimated_total_van_minutes\": 269\n}",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Garfield Park Food Shelf",
+            "Haughville Pantry",
+            "Butler-Tarkington Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Near Eastside Market",
+            "Bates-Hendricks Shelf",
+            "Martindale Brightwood Hub",
+            "West Indy Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 80.05,
+      "van_min": 231.2,
+      "same_as_today": false,
+      "same_as_agent": false,
+      "extra_km_pct": 35.9,
+      "extra_time_pct": 52.2,
+      "est_km": 91,
+      "est_van_min": 269,
+      "km_claim_error_pct": 13.7,
+      "time_claim_error_pct": 16.3
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "run": 5,
+      "seconds": 7.9,
+      "cost_usd": 0.0006342435,
+      "answer": "{\n  \"vans\": [\n    {\n      \"van\": 1,\n      \"stops\": [\n        \"Fountain Square Pantry\",\n        \"Butler-Tarkington Pantry\",\n        \"Garfield Park Food Shelf\",\n        \"Haughville Pantry\"\n      ]\n    },\n    {\n      \"van\": 2,\n      \"stops\": [\n        \"Near Eastside Market\",\n        \"West Indy Shelf\",\n        \"Martindale Brightwood Hub\",\n        \"Bates-Hendricks Shelf\"\n      ]\n    }\n  ],\n  \"estimated_total_km\": 45.2,\n  \"estimated_total_van_minutes\": 165.5\n}",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Garfield Park Food Shelf",
+            "Haughville Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Near Eastside Market",
+            "West Indy Shelf",
+            "Martindale Brightwood Hub",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 88.8,
+      "van_min": 199.1,
+      "same_as_today": true,
+      "same_as_agent": false,
+      "extra_km_pct": 50.7,
+      "extra_time_pct": 31.0,
+      "est_km": 45.2,
+      "est_van_min": 165.5,
+      "km_claim_error_pct": -49.1,
+      "time_claim_error_pct": -16.9
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "run": 1,
+      "seconds": 18.6,
+      "cost_usd": 0.0247302,
+      "answer": "```json\n{\"vans\": [\n  {\"van\": 1, \"stops\": [\"Fountain Square Pantry\", \"Butler-Tarkington Pantry\", \"Haughville Pantry\", \"Garfield Park Food Shelf\"]},\n  {\"van\": 2, \"stops\": [\"Bates-Hendricks Shelf\", \"West Indy Shelf\", \"Martindale Brightwood Hub\", \"Near Eastside Market\"]}\n ],\n \"estimated_total_km\": 50,\n \"estimated_total_van_minutes\": 140}\n```\n\nI kept your van assignments because they fit the 40-crate limit (van 1 carries 40, van 2 carries 38). I only reordered the stops within each van.\n\n- **Van 1:** It visits Haughville before Garfield Park. That way it reaches Haughville after it opens at 8:30 and reaches Garfield Park after it opens at 9:00, so there is no waiting. It also avoids an extra cross-town leg.\n- **Van 2:** It goes out west to Bates-Hendricks and West Indy, then to Martindale Brightwood and Near Eastside, and returns to the depot. This avoids doubling back.\n\nThe depot and stop locations are approximated from the addresses, and I had no rush-hour start or end times. The distance and time figures are rough estimates.",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Haughville Pantry",
+            "Garfield Park Food Shelf"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Bates-Hendricks Shelf",
+            "West Indy Shelf",
+            "Martindale Brightwood Hub",
+            "Near Eastside Market"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 66.56,
+      "van_min": 169.7,
+      "same_as_today": false,
+      "same_as_agent": false,
+      "extra_km_pct": 13.0,
+      "extra_time_pct": 11.7,
+      "est_km": 50,
+      "est_van_min": 140,
+      "km_claim_error_pct": -24.9,
+      "time_claim_error_pct": -17.5
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "run": 2,
+      "seconds": 23.3,
+      "cost_usd": 0.0315216,
+      "answer": "```json\n{\"vans\": [\n  {\"van\": 1, \"stops\": [\"Near Eastside Market\", \"Martindale Brightwood Hub\", \"Bates-Hendricks Shelf\", \"Garfield Park Food Shelf\"]},\n  {\"van\": 2, \"stops\": [\"Fountain Square Pantry\", \"West Indy Shelf\", \"Haughville Pantry\", \"Butler-Tarkington Pantry\"]}\n ],\n \"estimated_total_km\": 51,\n \"estimated_total_van_minutes\": 170}\n```",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Near Eastside Market",
+            "Martindale Brightwood Hub",
+            "Bates-Hendricks Shelf",
+            "Garfield Park Food Shelf"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Fountain Square Pantry",
+            "West Indy Shelf",
+            "Haughville Pantry",
+            "Butler-Tarkington Pantry"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 58.9,
+      "van_min": 151.9,
+      "same_as_today": false,
+      "same_as_agent": true,
+      "extra_km_pct": 0.0,
+      "extra_time_pct": 0.0,
+      "est_km": 51,
+      "est_van_min": 170,
+      "km_claim_error_pct": -13.4,
+      "time_claim_error_pct": 11.9
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "run": 3,
+      "seconds": 20.1,
+      "cost_usd": 0.0276111,
+      "answer": "```json\n{\"vans\": [\n  {\"van\": 1, \"stops\": [\"Fountain Square Pantry\", \"Butler-Tarkington Pantry\", \"Haughville Pantry\", \"West Indy Shelf\"]},\n  {\"van\": 2, \"stops\": [\"Martindale Brightwood Hub\", \"Near Eastside Market\", \"Garfield Park Food Shelf\", \"Bates-Hendricks Shelf\"]}\n ],\n \"estimated_total_km\": 46,\n \"estimated_total_van_minutes\": 170}\n```\n\nI did this by hand with approximate coordinates for the street addresses, so the kilometre and minute figures are estimates. I also assumed rush hour is only a modest slowdown after 8:00.\n\nI changed the split and the stop order from the one Sai suggested:\n\n- **Van 1:** 12 + 11 + 9 + 7 = 39 crates. Going to Butler-Tarkington before Haughville means arriving at Haughville around 8:45, inside its 8:30\u201310:00 window. West Indy is then on the way back to the depot.\n- **Van 2:** 10 + 15 + 8 + 6 = 39 crates. Doing the northeast stops first means arriving at Garfield Park around 8:45. The wait until it opens at 9:00 is short. Bates-Hendricks is last because it is next to the depot.\n\nBoth vans stay under 40 crates, and all 78 crates are delivered.",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "Butler-Tarkington Pantry",
+            "Haughville Pantry",
+            "West Indy Shelf"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Martindale Brightwood Hub",
+            "Near Eastside Market",
+            "Garfield Park Food Shelf",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 60.92,
+      "van_min": 163.5,
+      "same_as_today": false,
+      "same_as_agent": false,
+      "extra_km_pct": 3.4,
+      "extra_time_pct": 7.6,
+      "est_km": 46,
+      "est_van_min": 170,
+      "km_claim_error_pct": -24.5,
+      "time_claim_error_pct": 4.0
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "run": 4,
+      "seconds": 19.0,
+      "cost_usd": 0.0265815,
+      "answer": "```json\n{\"vans\": [\n  {\"van\": 1, \"stops\": [\"Fountain Square Pantry\", \"West Indy Shelf\", \"Haughville Pantry\", \"Butler-Tarkington Pantry\"]},\n  {\"van\": 2, \"stops\": [\"Bates-Hendricks Shelf\", \"Near Eastside Market\", \"Martindale Brightwood Hub\", \"Garfield Park Food Shelf\"]}\n],\n \"estimated_total_km\": 50,\n \"estimated_total_van_minutes\": 150}\n```\n\nI did not follow the split in the request (Fountain Square, Butler-Tarkington, Garfield Park, Haughville on van 1). Both splits fit the 40-crate limit, but I judged mine to be shorter. All distances and times are rough estimates from approximate coordinates, since I had no mapping tool.\n\n- **Van 1** carries 39 crates: Fountain Square 12, West Indy 7, Haughville 9 and Butler-Tarkington 11. It starts with the stops nearest the depot, then goes west to Haughville and north to Butler-Tarkington before returning. It should reach Haughville around 8:20, so it may wait a few minutes for the 8:30 opening.\n- **Van 2** carries 39 crates: Bates-Hendricks 6, Near Eastside 15, Martindale Brightwood 10 and Garfield Park 8. Garfield Park is last because it doesn't open until 9:00, so the van should arrive close to opening with little or no waiting.",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "West Indy Shelf",
+            "Haughville Pantry",
+            "Butler-Tarkington Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Bates-Hendricks Shelf",
+            "Near Eastside Market",
+            "Martindale Brightwood Hub",
+            "Garfield Park Food Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 60.9,
+      "van_min": 153.2,
+      "same_as_today": false,
+      "same_as_agent": false,
+      "extra_km_pct": 3.4,
+      "extra_time_pct": 0.9,
+      "est_km": 50,
+      "est_van_min": 150,
+      "km_claim_error_pct": -17.9,
+      "time_claim_error_pct": -2.1
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "run": 5,
+      "seconds": 18.8,
+      "cost_usd": 0.0259182,
+      "answer": "```json\n{\"vans\": [\n  {\"van\": 1, \"stops\": [\"Fountain Square Pantry\", \"West Indy Shelf\", \"Haughville Pantry\", \"Butler-Tarkington Pantry\"]},\n  {\"van\": 2, \"stops\": [\"Martindale Brightwood Hub\", \"Near Eastside Market\", \"Garfield Park Food Shelf\", \"Bates-Hendricks Shelf\"]}\n],\n \"estimated_total_km\": 42,\n \"estimated_total_van_minutes\": 150}\n```\n\nThis plan differs from the split you suggested, and the distances and times are my own estimates, not measured. The suggested split sends van 1 from Butler-Tarkington in the north down to Garfield Park in the south and then back west to Haughville, which is a lot of backtracking.\n\n- **Loads:** van 1 carries 39 crates (12 + 7 + 9 + 11) and van 2 carries 39 (10 + 15 + 8 + 6). Both are under the 40-crate limit.\n- **Haughville (opens 8:30):** van 1 should reach it around 8:40, so it shouldn't need to wait.\n- **Garfield Park (opens 9:00):** van 2 does Martindale Brightwood and Near Eastside first, so it should arrive around 9:00 without a long wait.\n- **Time:** the 150 minutes includes 40 minutes of unloading (8 stops at 5 minutes each). The rest is rush-hour driving at roughly half speed.",
+      "parsed": true,
+      "routes": [
+        {
+          "van": 1,
+          "stops": [
+            "Fountain Square Pantry",
+            "West Indy Shelf",
+            "Haughville Pantry",
+            "Butler-Tarkington Pantry"
+          ]
+        },
+        {
+          "van": 2,
+          "stops": [
+            "Martindale Brightwood Hub",
+            "Near Eastside Market",
+            "Garfield Park Food Shelf",
+            "Bates-Hendricks Shelf"
+          ]
+        }
+      ],
+      "valid": true,
+      "problems": [],
+      "km": 59.13,
+      "van_min": 161.9,
+      "same_as_today": false,
+      "same_as_agent": false,
+      "extra_km_pct": 0.4,
+      "extra_time_pct": 6.6,
+      "est_km": 42,
+      "est_van_min": 150,
+      "km_claim_error_pct": -29.0,
+      "time_claim_error_pct": -7.4
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "run": 1,
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "run": 2,
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "run": 3,
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "run": 4,
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "run": 5,
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+    }
+  ]
+}

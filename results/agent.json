@@ -1,0 +1,327 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 13.5,
+      "pass": true,
+      "read": {
+        "vans = 2": {
+          "ok": true,
+          "value": 2
+        },
+        "load limit = 40 crates": {
+          "ok": true,
+          "value": 40
+        },
+        "leaves at 08:00": {
+          "ok": true,
+          "value": "08:00"
+        },
+        "main roads at 50% ('about half speed')": {
+          "ok": true,
+          "value": 50
+        },
+        "runs 5 days a week": {
+          "ok": true,
+          "value": 5
+        },
+        "today's routes, in order": {
+          "ok": true,
+          "value": [
+            {
+              "van": 1,
+              "stops": [
+                "Fountain Square Pantry",
+                "Butler-Tarkington Pantry",
+                "Garfield Park Food Shelf",
+                "Haughville Pantry"
+              ]
+            },
+            {
+              "van": 2,
+              "stops": [
+                "Near Eastside Market",
+                "West Indy Shelf",
+                "Martindale Brightwood Hub",
+                "Bates-Hendricks Shelf"
+              ]
+            }
+          ]
+        }
+      },
+      "same_plan_as_reference": true,
+      "says_proven_best": true,
+      "attachments": [
+        "routes.csv",
+        "route_map.png",
+        "route_replay.gif",
+        "route-planner-working.ipynb",
+        "sumo-scenario.zip"
+      ]
+    },
+    {
+      "run": 2,
+      "seconds": 12.6,
+      "pass": true,
+      "read": {
+        "vans = 2": {
+          "ok": true,
+          "value": 2
+        },
+        "load limit = 40 crates": {
+          "ok": true,
+          "value": 40
+        },
+        "leaves at 08:00": {
+          "ok": true,
+          "value": "08:00"
+        },
+        "main roads at 50% ('about half speed')": {
+          "ok": true,
+          "value": 50
+        },
+        "runs 5 days a week": {
+          "ok": true,
+          "value": 5
+        },
+        "today's routes, in order": {
+          "ok": true,
+          "value": [
+            {
+              "van": 1,
+              "stops": [
+                "Fountain Square Pantry",
+                "Butler-Tarkington Pantry",
+                "Garfield Park Food Shelf",
+                "Haughville Pantry"
+              ]
+            },
+            {
+              "van": 2,
+              "stops": [
+                "Near Eastside Market",
+                "West Indy Shelf",
+                "Martindale Brightwood Hub",
+                "Bates-Hendricks Shelf"
+              ]
+            }
+          ]
+        }
+      },
+      "same_plan_as_reference": true,
+      "says_proven_best": true,
+      "attachments": [
+        "routes.csv",
+        "route_map.png",
+        "route_replay.gif",
+        "route-planner-working.ipynb",
+        "sumo-scenario.zip"
+      ]
+    },
+    {
+      "run": 3,
+      "seconds": 12.6,
+      "pass": true,
+      "read": {
+        "vans = 2": {
+          "ok": true,
+          "value": 2
+        },
+        "load limit = 40 crates": {
+          "ok": true,
+          "value": 40
+        },
+        "leaves at 08:00": {
+          "ok": true,
+          "value": "08:00"
+        },
+        "main roads at 50% ('about half speed')": {
+          "ok": true,
+          "value": 50
+        },
+        "runs 5 days a week": {
+          "ok": true,
+          "value": 5
+        },
+        "today's routes, in order": {
+          "ok": true,
+          "value": [
+            {
+              "van": 1,
+              "stops": [
+                "Fountain Square Pantry",
+                "Butler-Tarkington Pantry",
+                "Garfield Park Food Shelf",
+                "Haughville Pantry"
+              ]
+            },
+            {
+              "van": 2,
+              "stops": [
+                "Near Eastside Market",
+                "West Indy Shelf",
+                "Martindale Brightwood Hub",
+                "Bates-Hendricks Shelf"
+              ]
+            }
+          ]
+        }
+      },
+      "same_plan_as_reference": true,
+      "says_proven_best": true,
+      "attachments": [
+        "routes.csv",
+        "route_map.png",
+        "route_replay.gif",
+        "route-planner-working.ipynb",
+        "sumo-scenario.zip"
+      ]
+    },
+    {
+      "run": 4,
+      "seconds": 13.0,
+      "pass": true,
+      "read": {
+        "vans = 2": {
+          "ok": true,
+          "value": 2
+        },
+        "load limit = 40 crates": {
+          "ok": true,
+          "value": 40
+        },
+        "leaves at 08:00": {
+          "ok": true,
+          "value": "08:00"
+        },
+        "main roads at 50% ('about half speed')": {
+          "ok": true,
+          "value": 50
+        },
+        "runs 5 days a week": {
+          "ok": true,
+          "value": 5
+        },
+        "today's routes, in order": {
+          "ok": true,
+          "value": [
+            {
+              "van": 1,
+              "stops": [
+                "Fountain Square Pantry",
+                "Butler-Tarkington Pantry",
+                "Garfield Park Food Shelf",
+                "Haughville Pantry"
+              ]
+            },
+            {
+              "van": 2,
+              "stops": [
+                "Near Eastside Market",
+                "West Indy Shelf",
+                "Martindale Brightwood Hub",
+                "Bates-Hendricks Shelf"
+              ]
+            }
+          ]
+        }
+      },
+      "same_plan_as_reference": true,
+      "says_proven_best": true,
+      "attachments": [
+        "routes.csv",
+        "route_map.png",
+        "route_replay.gif",
+        "route-planner-working.ipynb",
+        "sumo-scenario.zip"
+      ]
+    },
+    {
+      "run": 5,
+      "seconds": 13.0,
+      "pass": true,
+      "read": {
+        "vans = 2": {
+          "ok": true,
+          "value": 2
+        },
+        "load limit = 40 crates": {
+          "ok": true,
+          "value": 40
+        },
+        "leaves at 08:00": {
+          "ok": true,
+          "value": "08:00"
+        },
+        "main roads at 50% ('about half speed')": {
+          "ok": true,
+          "value": 50
+        },
+        "runs 5 days a week": {
+          "ok": true,
+          "value": 5
+        },
+        "today's routes, in order": {
+          "ok": true,
+          "value": [
+            {
+              "van": 1,
+              "stops": [
+                "Fountain Square Pantry",
+                "Butler-Tarkington Pantry",
+                "Garfield Park Food Shelf",
+                "Haughville Pantry"
+              ]
+            },
+            {
+              "van": 2,
+              "stops": [
+                "Near Eastside Market",
+                "West Indy Shelf",
+                "Martindale Brightwood Hub",
+                "Bates-Hendricks Shelf"
+              ]
+            }
+          ]
+        }
+      },
+      "same_plan_as_reference": true,
+      "says_proven_best": true,
+      "attachments": [
+        "routes.csv",
+        "route_map.png",
+        "route_replay.gif",
+        "route-planner-working.ipynb",
+        "sumo-scenario.zip"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "reference reply has part 1's numbers",
+      "result": "PASS",
+      "detail": "Today:     88.8 km; This plan: 58.9 km (10.6s)"
+    },
+    {
+      "check": "the Census geocoder still gives part 1's coordinates",
+      "result": "PASS",
+      "detail": "5 addresses looked up"
+    },
+    {
+      "check": "AI agent end to end: 5/5 runs fully correct",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "follow-up changes exactly vans 2 -> 3 and main roads 50 -> 40",
+      "result": "PASS",
+      "detail": "Re-planned with your changes: vans 2 \u2192 3; main roads at rush hour (% of limit) 50 \u2192 40."
+    },
+    {
+      "check": "follow-up is re-planned and re-simulated with all attachments",
+      "result": "PASS",
+      "detail": "11.6s"
+    }
+  ]
+}

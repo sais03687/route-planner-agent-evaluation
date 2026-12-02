@@ -1,0 +1,31 @@
+Exact plan vs OR-tools search on 20 random jobs on real roads (seed 3)
+
+ job stops vans windows     exact    search     gap
+   0    10    3       2    156.1m    156.1m   0.00%
+   1    11    2       2    160.6m    160.6m   0.00%
+   2    10    2       2    159.7m    159.7m   0.00%
+   3    10    2       2    147.5m    147.5m   0.00%
+   4    10    3       2    160.4m    160.4m   0.00%
+   5    10    3       2    191.7m    191.7m   0.00%
+   6    11    3       1    205.4m    207.1m   0.83%
+   7    10    3       2    185.9m    185.9m   0.00%
+   8    10    2       3    149.4m    149.4m   0.00%
+   9    10    3       3    161.4m    161.4m   0.00%
+  10    10    2       2    147.3m    147.3m   0.00%
+  11    11    3       0    157.6m    157.6m   0.00%
+  12    11    3       2    192.6m    192.6m   0.00%
+  13    11    2       2    156.2m    156.2m   0.00%
+  14    10    2       2    153.4m    153.4m   0.00%
+  15    10    3       2    142.6m    146.8m   2.96%
+  16    10    3       2    173.2m    173.2m   0.00%
+  17    11    2       0    151.6m    151.6m   0.00%
+  18    10    3       1    175.6m    177.3m   0.94%
+  19    11    2       0    157.4m    157.4m   0.00%
+
+Jobs compared: 20
+Search matched the exact plan: 17
+Search was worse: 3 (by 0.83% to 2.96%, average 1.57%)
+Search was better than the 'exact' plan: 0  (must be 0)
+Exact plans breaking a rule: 0  (must be 0)
+Average time: exact 0.0s, search 11.7s
+Results written to C:\Users\saiha\route-planner-proof\results\vs_search.json

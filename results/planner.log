@@ -1,0 +1,72 @@
+Route Planner proof, part 1: planning and simulation (no AI model, no network)
+
+A. Exact search vs brute force on 300 random jobs (seed 7)
+  [PASS] exact search finds the brute-force best on every random job - 300/300 agree (109 correctly found impossible), 1,011,086 van routes checked by brute force, 0.8s
+  [PASS] every plan the exact search returns keeps every rule - 191 plans checked for capacity, windows, shift, each stop once
+
+B. The demo job on real Indianapolis roads, simulated in SUMO
+[route-planner] road network loaded: 25,935 roads, 2.1s
+[route-planner] snapped 'Depot (Gleaners warehouse)' to Olive Street (5 m away)
+[route-planner] snapped 'Fountain Square Pantry' to South State Avenue (6 m away)
+[route-planner] snapped 'Garfield Park Food Shelf' to Shelby Street (13 m away)
+[route-planner] snapped 'Near Eastside Market' to North Temple Avenue (45 m away)
+[route-planner] snapped 'Martindale Brightwood Hub' to Baltimore Avenue (3 m away)
+[route-planner] snapped 'Haughville Pantry' to Turner Avenue (94 m away)
+[route-planner] snapped 'West Indy Shelf' to South Reisner Street (33 m away)
+[route-planner] snapped 'Butler-Tarkington Pantry' to West 38th Street (1 m away)
+[route-planner] snapped 'Bates-Hendricks Shelf' to Iowa Street (5 m away)
+[route-planner] road speeds: main roads at 50% of their limits, side streets 58%
+[route-planner] driving times: 9x9 matrix of road routes in 0.9s, legs 2.5-22.5 min
+[route-planner] driving times: 72 of 72 legs driven in SUMO (traffic lights included)
+[route-planner]   (2.3s)
+[route-planner] exact search over every plan for 8 stops in 0.0s: 151.9 van-minutes, proven best
+[route-planner] solver (OR-tools, guided local search): 2 route(s), 107.8 min of driving in total, 0.0s, 2 opening-hours window(s)
+[route-planner]   van 1: Depot (Gleaners warehouse) -> Fountain Square Pantry -> West Indy Shelf -> Haughville Pantry -> Butler-Tarkington Pantry -> Depot (Gleaners warehouse)
+[route-planner]   van 2: Depot (Gleaners warehouse) -> Near Eastside Market -> Martindale Brightwood Hub -> Bates-Hendricks Shelf -> Garfield Park Food Shelf -> Depot (Gleaners warehouse)
+[route-planner] sim [plan]: van 1 loaded with a 266-road route and 4 stops
+[route-planner] sim [plan]: van 2 loaded with a 207-road route and 4 stops
+[route-planner] sim [plan] t=   2.2 min: van 1 reached stop 1/4 after 1.2 km
+[route-planner] sim [plan] t=  15.8 min: van 2 reached stop 1/4 after 5.5 km
+[route-planner] sim [plan] t=  17.4 min: van 1 reached stop 2/4 after 6.8 km
+[route-planner] sim [plan] t=  27.3 min: van 2 reached stop 2/4 after 8.7 km
+[route-planner] sim [plan] t=  28.0 min: van 1 reached stop 3/4 after 9.4 km
+[route-planner] sim [plan] t=  50.2 min: van 2 reached stop 3/4 after 18.8 km
+[route-planner] sim [plan] t=  54.6 min: van 1 reached stop 4/4 after 19.3 km
+[route-planner] sim [plan] t=  62.5 min: van 2 reached stop 4/4 after 22.6 km
+[route-planner] sim [plan] t=  70.5 min: van 2 back at the depot, 24.9 km, 4.06 L diesel, 9.2 min at lights and junctions
+[route-planner] sim [plan] t=  83.3 min: van 1 back at the depot, 31.9 km, 4.59 L diesel, 9.1 min at lights and junctions
+[route-planner] sim [today]: van 1 loaded with a 406-road route and 4 stops
+[route-planner] sim [today]: van 2 loaded with a 379-road route and 4 stops
+[route-planner] sim [today] t=   2.5 min: van 1 reached stop 1/4 after 1.2 km
+[route-planner] sim [today] t=  15.0 min: van 2 reached stop 1/4 after 5.5 km
+[route-planner] sim [today] t=  29.2 min: van 1 reached stop 2/4 after 13.4 km
+[route-planner] sim [today] t=  37.6 min: van 2 reached stop 2/4 after 15.6 km
+[route-planner] sim [today] t=  62.2 min: van 1 reached stop 3/4 after 29.0 km
+[route-planner] sim [today] t=  66.9 min: van 2 reached stop 3/4 after 26.5 km
+[route-planner] sim [today] t=  83.5 min: van 1 reached stop 4/4 after 39.0 km
+[route-planner] sim [today] t=  90.0 min: van 2 reached stop 4/4 after 36.5 km
+[route-planner] sim [today] t= 101.2 min: van 2 back at the depot, 39.3 km, 5.97 L diesel, 15.8 min at lights and junctions
+[route-planner] sim [today] t= 103.1 min: van 1 back at the depot, 47.3 km, 6.46 L diesel, 12.9 min at lights and junctions
+[route-planner] simulation finished in 0.6s of computing
+  [PASS] the agent plans the demo on real roads - 6.0s
+  [PASS] agent's plan = brute-force best on the same driving times - agent 151.9 van-min, best of every plan 151.9 van-min (558 van routes checked); agent says proven=True
+  [info] OR-tools search alone: 151.9 van-min, 0.00% above the proven best (timed search, so this can vary slightly by machine)
+  [PASS] plan visits each stop once, within capacity - van 1 load 39/40, van 2 load 39/40
+  [PASS] simulated vans finish, arrive before closing, wait for opening - Haughville Pantry reached 08:28 (open 08:30-10:00); Garfield Park Food Shelf reached 09:02 (open 09:00-10:30)
+  [PASS] planned and simulated van time agree within 3% - planned 151.9, simulated 153.7 van-min (+1.2%)
+  [PASS] today's routes simulated to the end too
+
+               distance      van time   diesel     CO2    cost
+  Today          88.8 km    3 h 24 min   12.4 L    32 kg     97 $
+  Agent plan     58.9 km    2 h 34 min    8.6 L    22 kg     72 $
+  Saving         29.9 km        51 min    3.8 L    10 kg     25 $
+  Saving per run: 34% of the distance; at 5 runs a week about $123 and 49 kg CO2
+
+  The plan:
+    Van 1: Depot -> Fountain Square Pantry (08:02) -> West Indy Shelf (08:17) -> Haughville Pantry (08:28) -> Butler-Tarkington Pantry (08:54) -> Depot (back 09:23), 33.0 km
+    Van 2: Depot -> Near Eastside Market (08:15) -> Martindale Brightwood Hub (08:27) -> Bates-Hendricks Shelf (08:50) -> Garfield Park Food Shelf (09:02) -> Depot (back 09:10), 25.9 km
+
+  fingerprint of the plan and simulation: 55c3b10b58cab332
+
+8 of 8 checks passed.
+Results written to C:\Users\saiha\route-planner-proof\results\planner.json

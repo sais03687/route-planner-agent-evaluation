@@ -1,0 +1,28 @@
+Part 4: AI models on their own vs the agent
+Agent (proven best): 58.9 km, 151.9 van-min, all rules kept
+Today's routes:      88.8 km, 199.1 van-min
+All plans scored on the same driving-time table (each leg driven in SUMO, traffic lights included)
+
+openai/gpt-oss-120b run 1: VALID, 88.8 km (+50.7%), 199.1 van-min (+31.0%); claimed 48 km / 173 min [= today's routes]
+openai/gpt-oss-120b run 2: VALID, 88.8 km (+50.7%), 199.1 van-min (+31.0%); claimed 89 km / 255 min [= today's routes]
+openai/gpt-oss-120b run 3: VALID, 88.8 km (+50.7%), 199.1 van-min (+31.0%); claimed 52 km / 218 min [= today's routes]
+openai/gpt-oss-120b run 4: VALID, 80.0 km (+35.9%), 231.2 van-min (+52.2%); claimed 91 km / 269 min
+openai/gpt-oss-120b run 5: VALID, 88.8 km (+50.7%), 199.1 van-min (+31.0%); claimed 45.2 km / 165.5 min [= today's routes]
+anthropic/claude-sonnet-5.5 run 1: VALID, 66.6 km (+13.0%), 169.7 van-min (+11.7%); claimed 50 km / 140 min
+anthropic/claude-sonnet-5.5 run 2: VALID, 58.9 km (+0.0%), 151.9 van-min (+0.0%); claimed 51 km / 170 min [= the agent's plan]
+anthropic/claude-sonnet-5.5 run 3: VALID, 60.9 km (+3.4%), 163.5 van-min (+7.6%); claimed 46 km / 170 min
+anthropic/claude-sonnet-5.5 run 4: VALID, 60.9 km (+3.4%), 153.2 van-min (+0.9%); claimed 50 km / 150 min
+anthropic/claude-sonnet-5.5 run 5: VALID, 59.1 km (+0.4%), 161.9 van-min (+6.6%); claimed 42 km / 150 min
+openai/gpt-5.5 run 1: call failed (HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1)
+openai/gpt-5.5 run 2: call failed (HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1)
+openai/gpt-5.5 run 3: call failed (HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1)
+openai/gpt-5.5 run 4: call failed (HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1)
+openai/gpt-5.5 run 5: call failed (HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1)
+
+Summary (the agent: valid and optimal every time, +0.0%)
+model                           valid  optimal  extra km  extra time  km claim err  time claim err
+openai/gpt-oss-120b             5/5      0/5      +47.7%      +35.2%         30.1%           16.8%
+anthropic/claude-sonnet-5.5     5/5      1/5       +4.0%       +5.4%         21.9%            8.6%
+openai/gpt-5.5                  not run (HTTPStatusError: Client error '402 Payment Required' for url 'https://)
+
+Results written to C:\Users\saiha\route-planner-proof\results\llm_alone.json

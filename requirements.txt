@@ -1,0 +1,13 @@
+# Exact versions the proof was run with (2026-12-02, Python 3.13, Windows 11).
+eclipse-sumo==1.28.0
+libsumo==1.28.0
+sumolib==1.28.0
+traci==1.28.0
+ortools==9.14.6206
+pillow==13.0.0
+matplotlib==3.11.2
+numpy==2.5.5
+httpx==0.29.0
+langchain-openai==1.8.5
+langchain-core==1.8.5
+openai==3.62.2

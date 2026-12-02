@@ -1,0 +1,13 @@
+van,order,stop,address,matched_address,lat,lon,demand,opens,closes,arrives,street
+1,0,Depot (Gleaners warehouse),"1402 S Olive St, Indianapolis, IN 46203","1402 OLIVE ST, INDIANAPOLIS, IN, 46203",39.748602420003,-86.138532720459,0,,,08:00,"Olive Street"
+1,1,Fountain Square Pantry,"1119 S State Ave, Indianapolis, IN 46203","1119 S STATE AVE, INDIANAPOLIS, IN, 46203",39.752116873203,-86.130605863903,12,,,08:02,"South State Avenue"
+1,2,West Indy Shelf,"","",39.755,-86.19,7,,,08:17,"South Reisner Street"
+1,3,Haughville Pantry,"","",39.772,-86.201,9,08:30,10:00,08:28,"Turner Avenue"
+1,4,Butler-Tarkington Pantry,"624 W 38th St, Indianapolis, IN 46208","624 W 38TH ST, INDIANAPOLIS, IN, 46208",39.82490737645,-86.169838978107,11,,,08:54,"West 38th Street"
+1,5,Depot (Gleaners warehouse),"1402 S Olive St, Indianapolis, IN 46203","1402 OLIVE ST, INDIANAPOLIS, IN, 46203",39.748602420003,-86.138532720459,0,,,09:23,"Olive Street"
+2,0,Depot (Gleaners warehouse),"1402 S Olive St, Indianapolis, IN 46203","1402 OLIVE ST, INDIANAPOLIS, IN, 46203",39.748602420003,-86.138532720459,0,,,08:00,"Olive Street"
+2,1,Near Eastside Market,"","",39.779,-86.118,15,,,08:15,"North Temple Avenue"
+2,2,Martindale Brightwood Hub,"2302 Hillside Ave, Indianapolis, IN 46218","2302 HILLSIDE AVE, INDIANAPOLIS, IN, 46218",39.799337144337,-86.126196453221,10,,,08:27,"Baltimore Avenue"
+2,3,Bates-Hendricks Shelf,"422 Iowa St, Indianapolis, IN 46225","422 IOWA ST, INDIANAPOLIS, IN, 46225",39.743642446633,-86.150519290463,6,,,08:50,"Iowa Street"
+2,4,Garfield Park Food Shelf,"","",39.7322,-86.1395,8,09:00,10:30,09:02,"Shelby Street"
+2,5,Depot (Gleaners warehouse),"1402 S Olive St, Indianapolis, IN 46203","1402 OLIVE ST, INDIANAPOLIS, IN, 46203",39.748602420003,-86.138532720459,0,,,09:10,"Olive Street"
