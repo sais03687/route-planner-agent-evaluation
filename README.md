@@ -37,7 +37,7 @@ All figures come from runs on 2026-12-02 and are stored in [`results/`](results/
 | Does the simulation agree with the plan? | Planned 151.9 vs simulated 153.7 van-minutes (**+1.2%**) | 1 |
 | Is it reproducible? | **Identical** results in 3 separate runs (fingerprint `55c3b10b58cab332`) | 1 |
 | Savings vs the customer's current routes (demo) | **−33.7% distance, −24.7% van time, −30.5% diesel and CO₂, −$24.65 per run** | 1 |
-| vs a standard route-optimiser search (OR-tools) | 20 jobs: **17 ties, 3 wins (by 0.83–2.96%), 0 losses** | 2 |
+| vs a standard route-optimiser search (Google OR-tools, guided local search) | 20 jobs: **17 ties, 3 wins (by 0.83–2.96%), 0 losses** | 2 |
 | vs `gpt-oss-120b` on its own (no tools) | The model alone: **0 / 5 optimal, +47.7% distance, +35.2% van time**; 4 of 5 answers just repeated the current routes | 4 |
 | vs Claude Sonnet 5.5 on its own (no tools) | The model alone: **1 / 5 optimal, +4.0% distance, +5.4% van time** (worst +11.7%); misstated its own distance by 21.9% on average | 4 |
 
@@ -152,11 +152,34 @@ each time.
 - 2–3 vans, a load limit just above the total demand divided by the vans, and opening hours on 0–3 stops;
 - driving times are SUMO-driven legs at 65% of the speed limits.
 
-Each job is solved by the agent's exact search, and by **OR-tools with guided local
-search**. OR-tools is the agent's own fallback, and the kind of heuristic commercial
-routing tools are built on. It runs with the agent's own time budget: 10 s, or 2 × 6 s
-when there are opening hours. Both plans are scored with the independent brute-force
-scorer.
+Each job is solved twice, and both plans are scored with the independent brute-force
+scorer:
+
+**The algorithm being compared against: Google OR-tools' vehicle-routing solver.** It
+runs exactly as configured in the agent (`_solve_once` in `agent/agent.py`). This is
+what the agent used for every job before v11, and what it still uses above 11 stops.
+1. *First plan:* **path cheapest arc** (`PATH_CHEAPEST_ARC`), a greedy construction.
+   Each van repeatedly drives to the cheapest stop it is still allowed to visit.
+2. *Improvement:* **guided local search** (`GUIDED_LOCAL_SEARCH`), a metaheuristic.
+   It keeps making small changes and accepts any that lower total time: moving a stop to
+   another van, swapping two stops, or reversing part of a route. When it gets stuck in
+   a local optimum, it penalises the route segments that keep appearing, which pushes
+   the search elsewhere.
+3. *Time limit:* the agent's own budget, 10 s per job. With opening hours it runs twice
+   for 6 s each, once counting waiting time in the cost and once not, and keeps the
+   plan with less total van time.
+
+Load limits are enforced as an OR-tools capacity dimension, and opening hours and
+shift limits as a time dimension.
+
+**Why a heuristic can lose:** guided local search never examines every possible plan.
+It finds very good plans quickly, but it can stop at one that is close to the best
+without being the best, and it can't tell whether that has happened.
+
+**The agent's exact search:** Held–Karp dynamic programming for each van's stop order,
+then every way of splitting the stops between the vans (section 2). Because it covers
+every possibility, OR-tools can tie it but can never beat it. Part 1 checks that
+guarantee against brute force.
 
 ### Part 3: the whole AI agent, end to end ([`prove_agent.py`](prove_agent.py))
 *Uses the AI model (OpenRouter) and the Census geocoder.*
@@ -255,6 +278,36 @@ and the animated replay is in [`route_replay.gif`](results/ai_reply/route_replay
 | Exact plans breaking a rule | **0** |
 | Average time per job | exact **0.0 s**, OR-tools 11.7 s |
 
+Job by job (total van time; lower is better):
+
+| Job | Stops | Vans | Stops with opening hours | Exact (van-min) | OR-tools (van-min) | OR-tools worse by |
+|---|---|---|---|---|---|---|
+| 0 | 10 | 3 | 2 | 156.1 | 156.1 | tie |
+| 1 | 11 | 2 | 2 | 160.6 | 160.6 | tie |
+| 2 | 10 | 2 | 2 | 159.7 | 159.7 | tie |
+| 3 | 10 | 2 | 2 | 147.5 | 147.5 | tie |
+| 4 | 10 | 3 | 2 | 160.4 | 160.4 | tie |
+| 5 | 10 | 3 | 2 | 191.7 | 191.7 | tie |
+| 6 | 11 | 3 | 1 | 205.4 | 207.1 | **0.83%** |
+| 7 | 10 | 3 | 2 | 185.9 | 185.9 | tie |
+| 8 | 10 | 2 | 3 | 149.4 | 149.4 | tie |
+| 9 | 10 | 3 | 3 | 161.4 | 161.4 | tie |
+| 10 | 10 | 2 | 2 | 147.3 | 147.3 | tie |
+| 11 | 11 | 3 | 0 | 157.6 | 157.6 | tie |
+| 12 | 11 | 3 | 2 | 192.6 | 192.6 | tie |
+| 13 | 11 | 2 | 2 | 156.2 | 156.2 | tie |
+| 14 | 10 | 2 | 2 | 153.4 | 153.4 | tie |
+| 15 | 10 | 3 | 2 | 142.6 | 146.8 | **2.96%** |
+| 16 | 10 | 3 | 2 | 173.2 | 173.2 | tie |
+| 17 | 11 | 2 | 0 | 151.6 | 151.6 | tie |
+| 18 | 10 | 3 | 1 | 175.6 | 177.3 | **0.94%** |
+| 19 | 11 | 2 | 0 | 157.4 | 157.4 | tie |
+
+All three of OR-tools' misses were 3-van jobs, which have more ways to split the stops
+between vans. With 20 jobs that is a pattern worth noting, not a proven effect.
+
+On the demo itself (8 stops, part 1), OR-tools found the optimal plan too.
+
 ### Part 3: the AI agent end to end, 5 / 5 checks passed ([data](results/agent.json))
 
 | Measure | Result |
@@ -315,8 +368,9 @@ All plans are scored on the same driving-time table. On it, the agent's plan is
    times. No model working alone, and no heuristic optimiser, can say that.
 
 ### Where the advantage is small
-- **Against a standard optimiser (OR-tools):** the plans tied in 85% of jobs, and the
-  agent was better by 0.8–3.0% in the rest. The routing-quality advantage over good
+- **Against a standard optimiser (OR-tools: greedy start plus guided local search):**
+  the plans tied in 85% of jobs, and the agent was better by 0.8–3.0% in the rest.
+  It was never worse. The routing-quality advantage over good
   optimisation software is real but small. The bigger differences are the proof, the
   email interface (no software, no developer), and the savings report.
 
